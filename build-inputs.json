@@ -1,7 +1,7 @@
 {
   "binaries": {
-    "amd64": "60f0c29a46175238374f4b1d777d858dcef465d1f72c40f6fbc6f0f0ce2cfe0f",
-    "arm64": "8856fc1e7148c3cd4b6421cdc8262f6991e44e852c7598928cc880809cd50598"
+    "amd64": "65aa399401987c7877645f0c4fcf2458a1d5c2f18ac0adf318e346540160f3cf",
+    "arm64": "fb3fc2439d81c71c316b217bc92294c2fd0c9d21965a25726046d68db36f0913"
   },
   "commit": "056a1ea2e72a1586bfa11b4cb0e196c7296587de",
   "files": {
@@ -9,6 +9,8 @@
     "frontend/package-lock.json": "8fd9ba1525147c11f5a3e54305e87157c7c44c1e06da1be74435c41f5b7212f8",
     "frontend/package.json": "af5fafca98f1091a2f187715d13ef3dc1e4a6a7be0aae20105ea65106073a698",
     "notices/Go-LICENSE": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "notices/UI-ASSETS.txt": "62ff0f86ba9c854552cbbdbcadcaa72d1b3c7ab127c37017fa7bfe20617b18b4",
+    "notices/UI-LICENSES.txt": "c73428171547afdc540fb92eb9719dc8ef8a19cc64d3aa219aa0cc3c497c88bf",
     "notices/ezbookkeeping-LICENSE": "25a41a6486f551c0a506054664732d07065683ff017376adf8f5da30d95e6131",
     "notices/filippo.io-edwards25519-LICENSE": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067",
     "notices/github.com-aws-aws-sdk-go-v2-LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
@@ -134,7 +136,9 @@
     "notices/web-vue-i18n-11.4.22-LICENSE": "403a4d6f9815ae33bd7a613202529f0805045c642f92a169fa673d7fa07dd568",
     "notices/xorm.io-builder-LICENSE": "a0d66bad2d471102960743dce18193298a1b827dc6ce30c891524868df3b93f1",
     "notices/xorm.io-xorm-LICENSE": "41289a3aae885599b0854b26f3366e531b4664580d7bc245ce7b75bdd5e5f67c",
-    "resolved.mod": "bd728940abcac489e50dc6c5a02b3260168b765a5a0ee0e86abdc0570a64a457",
+    "notices/zig-LICENSE": "5c537d6853e005298a285d508cff9ac7192cea23576c840d485b2b586a7ff177",
+    "notices/zig-lib-libc-musl-COPYRIGHT": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+    "resolved.mod": "fcd69beb80ed0ce87595e7b98d5dab9323eaa8980808a822116f68e357e95197",
     "service.patch": "d354803e316b77b7739e7ae0b33c08e6401af0af4d32e40ab692bc66a3ce8dcd",
     "web/public/css/common-DjjooJ-T.css": "c2ae6e1cb8bdbca0a231862604b29ebcabef23e59d75a44be5129a7d6ed3e182",
     "web/public/css/desktop-DAxk17-o.css": "56605044516cc71add229f2edf3f30bb93d6b6faaa444b3f39ee3f039793f7da",
@@ -869,12 +873,12 @@
       "zip": "4fcffec0bae0ad4af7bf96e2497a817d85de64af19ffe31d82bda362148234b8"
     },
     "github.com/mattn/go-sqlite3": {
-      "h1": "h1:wVbm2Qnf4OXkqhBTSPuCRZDRnxfbVrrmiCEroVdog8U=",
-      "info": "cf48e858683b7a3860ca07a9084ccd43471be03200d9faf0be0a91de94de5377",
+      "h1": "h1:U2ipyCnQu8LPVzG8ukhA10DbSje3G/Dr9NOV4oGd31g=",
+      "info": "139cba731b2ab8d2883e4892e13194d0963a7d3f9100be51f0b4da94493da42b",
       "mod": "4c08597e14c92d9ed25f1bd14a2242198f0e3011964e798018abceb2ccbe82bf",
       "modH1": "h1:6JTjA44L93a0QCyJef5YvlPoKXntQPjzWv5gtm9sB6w=",
-      "version": "v1.14.52",
-      "zip": "ebd1fef8e9434fbdc2c94e35b9991df62d472c00170f57fc4f75daa69f658a1b"
+      "version": "v1.14.55",
+      "zip": "54d8c1a1bc025a64d8fc94a4f8b37666ff5b1411f67917fcbf3d353548cbcada"
     },
     "github.com/memcachier/mc/v3": {
       "h1": "h1:qii+lDiPKi36O4Xg+HVKwHu6Oq+Gt17b+uEiA0Drwv4=",
@@ -1260,6 +1264,10 @@
       "version": "v1.4.1",
       "zip": "658ab3fa264de9f94baf776d71e50e1a50079a0afddee0448c952f88e391d5fc"
     }
+  },
+  "musl": {
+    "base": "d04b46b1e88f70e31681c21f7208464306dd4011457bb7ec114fb97f7c44aec2",
+    "fixed": "84bdddca954b137f0bd4ae2e81f26fcfe0e174eb23193cd4e5543a1b31526ee9"
   },
   "repo": "mayswind/ezbookkeeping",
   "source": "39ee311fb71a4d272d2325ac6b26ec9f599a9804f9d819489dbb25cdb2db813f",

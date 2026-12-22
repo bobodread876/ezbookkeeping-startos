@@ -87,6 +87,9 @@ def build(work):
     hostzig = {'darwin-arm64':'aarch64-macos','linux-amd64':'x86_64-linux','linux-arm64':'aarch64-linux'}[key]
     zig = 'zig-'+hostzig+'-0.15.2'
     unpack(get('https://ziglang.org/download/0.15.2/'+zig+'.tar.xz',LOCK['zig'][hostzig]),work/'zig',zig,True)
+    iconv = work/'zig/lib/libc/musl/src/locale/iconv.c'
+    verified(iconv.read_bytes(),LOCK['musl']['base'])
+    iconv.write_bytes(verified((BASE/'musl-iconv.c').read_bytes(), LOCK['musl']['fixed']))
     env.update(CGO_ENABLED="1",ZIG_GLOBAL_CACHE_DIR=str(work/'zig-cache'))
     tags = 'netgo,osusergo,timetzdata,sqlite_omit_load_extension'
     ldflags += ' -buildid= -B none -linkmode external -extldflags "-static -s" -X main.Version=2.2.0 -X main.CommitHash='+commit[:7]

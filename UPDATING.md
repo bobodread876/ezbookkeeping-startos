@@ -20,3 +20,23 @@ every file in each signed image with the reviewed build inputs. Scan both
 architectures, the browser dependencies and the wrapper. Resolve all
 known CVEs and unverified components before release. Re-test the installed
 service, its permissions, restart and clean backup restore on both CPUs.
+
+## Native and browser inputs
+
+The pinned go-sqlite3 v1.14.55 includes SQLite 3.55.0. Check the actual
+amalgamation version and its advisories on every rebuild. Zig 0.15.2
+identifies its bundled musl as 1.2.5. The build checks the original
+iconv.c digest and uses musl 1.2.6's file, also at upstream commit
+c47ad25ea3b484e10326f933e927c0bc8cded3da. Drop that replacement only
+after verifying the compiler ships the corrected implementation.
+Check any extra native libraries independently of the Go scanner.
+
+To reproduce the web assets, apply service.patch once to the pinned
+source, then use frontend/package.json and frontend/package-lock.json.
+Install the locked dependencies offline with lifecycle scripts disabled.
+Use Node 26.12.1 on Darwin ARM64. Set TZ=UTC, NODE_ENV=production, CI=1,
+RAYON_NUM_THREADS=4, UV_THREADPOOL_SIZE=4, buildUnixTime=1797897600
+and SOURCE_DATE_EPOCH=1797897600. From the patched source run
+`node --max-old-space-size=6144 node_modules/vite/bin/vite.js build --config vite.config.ts`.
+Verify the 131 files against the web/public hashes before packing.
+Refresh notices for bundled JavaScript, editor workers and fonts.

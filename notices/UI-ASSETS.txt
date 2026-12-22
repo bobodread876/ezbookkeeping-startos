@@ -1,0 +1,391 @@
+ezBookkeeping 2.2.0 for StartOS
+Browser graphics and fonts
+
+UI-LICENSES.txt contains the corresponding license notices and terms.
+
+Leaflet 1.9.4 supplies the layer graphics and original marker.
+The public map-marker graphics come from the ezBookkeeping source tree.
+Icons8 Line Awesome 1.3.0 supplies the la-brands, la-regular and la-solid
+font families. Created by Icons8. See https://icons8.com/line-awesome.
+Framework7 Icons supplies the Framework7Icons-Regular family.
+Microsoft supplies the unmodified Visual Studio Code Codicon font under
+Creative Commons Attribution 4.0 International.
+
+Embedded CSS assets
+
+The left-to-right and right-to-left styles include these original fonts.
+framework7-core-icons    Copyright (c) 2025, Vladimir Kharlampidi
+skeleton                 Copyright (c) 2021, Vladimir Kharlampidi
+
+CSS also carries inline graphics in the desktop and Monaco Editor styles.
+The JavaScript bundles contain Material Design Icons from Pictogrammers.
+
+Individual static files
+
+Each record gives the installed name, upstream component, source path and
+SHA-256 digest. The application also generates its web manifest at build time.
+
+favicon.ico
+ezBookkeeping 2.2.0
+public/favicon.ico
+b5eac7807d5a86cc51f56b44115a2b6ad446be0b17921b7ae68f14adf0f83457
+
+favicon.png
+ezBookkeeping 2.2.0
+public/favicon.png
+d15822720c11f5f9e9d5ed665f8e24efd9cf5d67d3565af5a3ca95ab1454f3bb
+
+fonts/Framework7Icons-Regular-BKU1YPqI.ttf
+framework7-icons@5.0.5
+package/fonts/Framework7Icons-Regular.ttf
+f623d3f8c23d57f560dd9131a3fb8818ca08503a2b82b13f3ba5e8596aa0b8a9
+
+fonts/Framework7Icons-Regular-Db9RwDq_.woff2
+framework7-icons@5.0.5
+package/fonts/Framework7Icons-Regular.woff2
+a42aa071915d1b8f135ee790f6dae197b115f39f858e19da41a5a9eca3efd6f4
+
+fonts/Framework7Icons-Regular-DocpuGSF.woff
+framework7-icons@5.0.5
+package/fonts/Framework7Icons-Regular.woff
+eba1e821ff1a393ccf791fc89d03b5a9dcef6e8239412b4324b2ffe497f269d9
+
+fonts/codicon-DF1abBS2.ttf
+monaco-editor@0.57.0
+package/esm/vs/base/browser/ui/codicons/codicon/codicon.ttf
+77f902557231f95c4c71ae517d09a1a842753656f5f665086b3e5ad8095538da
+
+fonts/la-brands-400-Cq-R4OEF.woff2
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-brands-400.woff2
+ff70c9bc4650cf5e6b12d1feaa7af29ebf0681993fc0c5ffe3658cea0dbd5403
+
+fonts/la-brands-400-D0lxOIwB.woff
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-brands-400.woff
+14c633773bd885e7553b31688925829b2eb40ab5080f644bc180eeb14862e493
+
+fonts/la-brands-400-LN4CMlGg.eot
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-brands-400.eot
+c0e323872bfa597c4ff4f580b46415a86ade6fd6485592e4605383669d7b1b4c
+
+fonts/la-brands-400-gDglUfU7.ttf
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-brands-400.ttf
+fbc9870278f1a9ba97f8c15ce9b065a6312a1a7232f619b5cd11bf117fee9395
+
+fonts/la-brands-400-wsUI3UJ9.svg
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-brands-400.svg
+4da18191698677d856d44067a8387cd279e8ba5d0cf9fb4bffe47d59bdac1f13
+
+fonts/la-regular-400-BmVb34ql.svg
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-regular-400.svg
+884ce19c1a9e7c1c496cf0cdeb5bc26e27c4ddda94f03b239a63ed2835f31d6d
+
+fonts/la-regular-400-CmnW_RTo.ttf
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-regular-400.ttf
+4b6ab8d0826f891a0bd559493a9837448d2c2ac8ae1bab3850b008111afbd29c
+
+fonts/la-regular-400-Cx6vm3uW.eot
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-regular-400.eot
+7dc456f0be714bdeca84b1e2f2124a62a0c020abf8315c5124147f876c5966a7
+
+fonts/la-regular-400-DuFMN_sw.woff2
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-regular-400.woff2
+51ca2c00a3e30945e52227147fed9e296dde03af3c4d7589e8e95ca5740037db
+
+fonts/la-regular-400-ehe5HgcS.woff
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-regular-400.woff
+7711fabca2d07d9322442f29543531b7e96703a65cebc45890846d020b392f6c
+
+fonts/la-solid-900-BUOWlSBQ.ttf
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-solid-900.ttf
+07ce355990b27cd096df9864e0c102573f0cae020d611aee2578aa3d797e4230
+
+fonts/la-solid-900-CR_Kd-su.woff
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-solid-900.woff
+a0d21b2ab40d48860c6ae95e00c9e9ca12ecb34c23ba3b882ed81340d4509c67
+
+fonts/la-solid-900-DkmX4G2x.eot
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-solid-900.eot
+8a57f8a90a863c736b625f2dd2089408f6711dc9f232fa9337f109d85584a58f
+
+fonts/la-solid-900-TjMEgv3Q.woff2
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-solid-900.woff2
+10a68e01209d939afa9318ee71601b0a6e10f025d4cd6d98a492d340b73941fb
+
+fonts/la-solid-900-dtlPMWb8.svg
+line-awesome@1.3.0
+package/dist/line-awesome/fonts/la-solid-900.svg
+0ce0cc403ccd09a2d55dce9f91791f1d8f848ac0eac485ec9be366c0b9d96677
+
+img/ezbookkeeping-192.png
+ezBookkeeping 2.2.0
+public/img/ezbookkeeping-192.png
+650a018bf075d037bf15bd7dcabfc518e65e9f7a3c5a553d0533a418dffd3b2f
+
+img/ezbookkeeping-512.png
+ezBookkeeping 2.2.0
+public/img/ezbookkeeping-512.png
+fcacb4b195d23534accd583a3f80b62ba62d579d0721dc1066ccf7bb63880dbf
+
+img/layers-2x-Bpkbi35X.png
+leaflet@1.9.4
+package/dist/images/layers-2x.png
+066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf
+
+img/layers-BWBAp2CZ.png
+leaflet@1.9.4
+package/dist/images/layers.png
+1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6
+
+img/map-marker-icon-2x.png
+ezBookkeeping 2.2.0
+public/img/map-marker-icon-2x.png
+aed42dfd379799d253e5dd3fdc2f2bd06f7f42a12fd9d9f3ed7a7ea8e3f0237c
+
+img/map-marker-icon.png
+ezBookkeeping 2.2.0
+public/img/map-marker-icon.png
+cc76b6820e1986443c9dfb52d4310265db733cb5a226538c88518f59814b6fc1
+
+img/map-marker-shadow.png
+ezBookkeeping 2.2.0
+public/img/map-marker-shadow.png
+4a74171958d64fb87e0eeca0b09c595298fba42337035b842782cd46f0b81686
+
+img/marker-icon-hN30_KVU.png
+leaflet@1.9.4
+package/dist/images/marker-icon.png
+574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437
+
+img/splash_screens/10.2__iPad_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/10.2__iPad_landscape.png
+06267af068568a0945bcc887884e440537c8ab60a562b813db71d55096e7c1eb
+
+img/splash_screens/10.2__iPad_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/10.2__iPad_portrait.png
+e20d7d98240ab374aed48434eaa7eb6a92a3f510565ea66c00ef9e80debbd6b9
+
+img/splash_screens/10.5__iPad_Air_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/10.5__iPad_Air_landscape.png
+4f63afa613d34d0f323cf4dc887e3038a34b72d3b32094bb49e003c9f79c95be
+
+img/splash_screens/10.5__iPad_Air_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/10.5__iPad_Air_portrait.png
+5d8cc91f45341ce8454c6cfc6d290c5f704689bced03f51c6648cae6d720e814
+
+img/splash_screens/10.9__iPad_Air_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/10.9__iPad_Air_landscape.png
+2b41b4c3b777b0e0b8fbe0e0186bbe214485531c1c52108aeadeb7c3befde626
+
+img/splash_screens/10.9__iPad_Air_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/10.9__iPad_Air_portrait.png
+cb374449b38edcfbc164035dbd736397cda005c9767659e2a420ec1fdd99e023
+
+img/splash_screens/11__iPad_Pro_M4_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/11__iPad_Pro_M4_landscape.png
+a65b8d0c73a2b4e699d7d0f570bfa48818364e26ab561b16a5c69632e69ce20e
+
+img/splash_screens/11__iPad_Pro_M4_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/11__iPad_Pro_M4_portrait.png
+aa0680d80f6c1724c9867e214ac73b1e8fd79e66fb4c00243777616f629b7226
+
+img/splash_screens/11__iPad_Pro__10.5__iPad_Pro_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/11__iPad_Pro__10.5__iPad_Pro_landscape.png
+5fbc81b6437be3ba44125c49fb290a817fd016ae559aea1b0f5391c485b26be8
+
+img/splash_screens/11__iPad_Pro__10.5__iPad_Pro_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/11__iPad_Pro__10.5__iPad_Pro_portrait.png
+3c00e787f8c948ffe4a25fc08bf403d598f48e330f4745bb799f3df33deba05e
+
+img/splash_screens/12.9__iPad_Pro_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/12.9__iPad_Pro_landscape.png
+e187ddd74ea525a70202beb2a1d9af11ab2c78a7fe016fb9b3021688ae222a34
+
+img/splash_screens/12.9__iPad_Pro_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/12.9__iPad_Pro_portrait.png
+6a2efa66b993fdaa772f51026eb5a195b0d8def3acde3dff3bfa9a70339c6419
+
+img/splash_screens/13__iPad_Pro_M4_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/13__iPad_Pro_M4_landscape.png
+ed4866f129370cfe03703eab5512403a4c910cfa53355ca4e302c509c9afab3e
+
+img/splash_screens/13__iPad_Pro_M4_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/13__iPad_Pro_M4_portrait.png
+c4cdd5239ff637b8abdd19aa48d2df191eb8c5661143b89d9259781222852ff7
+
+img/splash_screens/4__iPhone_SE__iPod_touch_5th_generation_and_later_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/4__iPhone_SE__iPod_touch_5th_generation_and_later_landscape.png
+0063a86056e72ea4e53730523eee3a3880e962800212bb6608ac9289d2ad375f
+
+img/splash_screens/4__iPhone_SE__iPod_touch_5th_generation_and_later_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/4__iPhone_SE__iPod_touch_5th_generation_and_later_portrait.png
+12edeec63dece9ba5c5391ed67fa237dc81046a70ba4e93d4ae162e9bb8199ba
+
+img/splash_screens/8.3__iPad_Mini_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/8.3__iPad_Mini_landscape.png
+c92c24c3e618782031625e632babcec7dd6d7f23b21dc00b7c93f2742266fdfe
+
+img/splash_screens/8.3__iPad_Mini_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/8.3__iPad_Mini_portrait.png
+bf3f9e6387ff7467931b2491eb19110d04449a16fcb0d9f5cc51d7c291388e74
+
+img/splash_screens/9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_landscape.png
+d4c6de967e6c792a51241322ad126691d5f8c8c5a44d82578974b8259b7701e5
+
+img/splash_screens/9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/9.7__iPad_Pro__7.9__iPad_mini__9.7__iPad_Air__9.7__iPad_portrait.png
+5266a39d3c031669c7a83d6e03bea5f771a3e221b3f9236f68052d0f8c8c41d1
+
+img/splash_screens/iPhone_11_Pro_Max__iPhone_XS_Max_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_11_Pro_Max__iPhone_XS_Max_landscape.png
+50493026d2b93e302744e3b5deccd493349d6fce0a72600d674c99e67804c2e5
+
+img/splash_screens/iPhone_11_Pro_Max__iPhone_XS_Max_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_11_Pro_Max__iPhone_XS_Max_portrait.png
+102c57ae45d04d140dd88ba4a565567d32c6a4e675f7c244a7b080d5c4c043bc
+
+img/splash_screens/iPhone_11__iPhone_XR_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_11__iPhone_XR_landscape.png
+87385dbe97e16fd1d032783a7d715c830bf38a304966632722addedbc7136c50
+
+img/splash_screens/iPhone_11__iPhone_XR_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_11__iPhone_XR_portrait.png
+8abb02b98bd85e0003e477acb1dbe60a82135eb5867b85b8b6c910e2813bba91
+
+img/splash_screens/iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_landscape.png
+519de0f355b68d0eb946a017de6954483c3dae31f41798ad9e5df12ed0af1cc6
+
+img/splash_screens/iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_13_mini__iPhone_12_mini__iPhone_11_Pro__iPhone_XS__iPhone_X_portrait.png
+e44a65d13bc75980f642679ee8205a15ecaec82fa3cd45dd1a2648b5b596c75b
+
+img/splash_screens/iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_landscape.png
+ab10c3aedbc46e3e0985a765c7aa1c5da14ba217a610e9ad86a46404e5ff0ce9
+
+img/splash_screens/iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_14_Plus__iPhone_13_Pro_Max__iPhone_12_Pro_Max_portrait.png
+335458f25e8cb9aa23cba89022fcc08d696154d1754774e7bdb9362210a96744
+
+img/splash_screens/iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_landscape.png
+bde7aaec7b437fd7b6d65fc69692824af43048ad6b6ec6428b7026234176fa10
+
+img/splash_screens/iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_16__iPhone_15_Pro__iPhone_15__iPhone_14_Pro_portrait.png
+404f55617acc58c504bf1fbae37aea0905441ff5dd120f073addf0aa073d1c39
+
+img/splash_screens/iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_landscape.png
+e28052a680ed0ba1f4bae6d02a3cf8f7ad1bc8f5cd8a991dea3e1b2e07c31b87
+
+img/splash_screens/iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_16e__iPhone_14__iPhone_13_Pro__iPhone_13__iPhone_12_Pro__iPhone_12_portrait.png
+6d0c89c66c5849489533278ad3e1e4cdcc63c0e6901df08e2923d28a9e8d5e3c
+
+img/splash_screens/iPhone_17_Air__iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_17_Air__iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_landscape.png
+0496fcb389ddd5274f2c77c60b8082f17555e4cf0165bca610d575e2edc519c5
+
+img/splash_screens/iPhone_17_Air__iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_17_Air__iPhone_16_Plus__iPhone_15_Pro_Max__iPhone_15_Plus__iPhone_14_Pro_Max_portrait.png
+ffa84777dd3e4f4914680fa91e29de0c2f99d6ef33108ef627274a4b273b91e7
+
+img/splash_screens/iPhone_17_Pro_Max__iPhone_16_Pro_Max_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_17_Pro_Max__iPhone_16_Pro_Max_landscape.png
+91693763d39ba10e994860769c9da3d3fbfb8d68c44f2fb63a89affd11bd4d0d
+
+img/splash_screens/iPhone_17_Pro_Max__iPhone_16_Pro_Max_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_17_Pro_Max__iPhone_16_Pro_Max_portrait.png
+1bf150f93bfaed33d876780d430fe68e455ddec0c50cb07d213bf7f0b9a893fd
+
+img/splash_screens/iPhone_17_Pro__iPhone_17__iPhone_16_Pro_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_17_Pro__iPhone_17__iPhone_16_Pro_landscape.png
+3b7866ccd5d34cb718b820ed9c44fd3f0d31d626de31ee59b0e71d8f05fac418
+
+img/splash_screens/iPhone_17_Pro__iPhone_17__iPhone_16_Pro_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_17_Pro__iPhone_17__iPhone_16_Pro_portrait.png
+d13f90a4a3c463e8edd513a245e1dedffefd347dae0cf07287a7b75d639e93da
+
+img/splash_screens/iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_landscape.png
+5da6ac43f2c278811db0f10abfc3ece1968ff4f610f59691b1a0907a2f84e4b8
+
+img/splash_screens/iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_8_Plus__iPhone_7_Plus__iPhone_6s_Plus__iPhone_6_Plus_portrait.png
+3edc445fbb52172beefa91a119ae284fb46b343b4d90a16cd976f4109a88d0e5
+
+img/splash_screens/iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_landscape.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_landscape.png
+b89d962844b8de55a1f78e2e4d13b7231d51bc758c5997880c0295766a5085b3
+
+img/splash_screens/iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_portrait.png
+ezBookkeeping 2.2.0
+public/img/splash_screens/iPhone_8__iPhone_7__iPhone_6s__iPhone_6__4.7__iPhone_SE_portrait.png
+92968e504d4bf2471598c475f846bf52a7a4f4dd1084a6aa2aac6aea3e8c5e43
+
+robots.txt
+ezBookkeeping 2.2.0
+public/robots.txt
+331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1
+
+touchicon.png
+ezBookkeeping 2.2.0
+public/touchicon.png
+7ff42b82d992f6f1b11a16e5c526c4ef3d036374d6aa35080b7e3d40c1323b2f
