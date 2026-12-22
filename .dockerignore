@@ -1,0 +1,8 @@
+**
+!notices/
+!notices/**
+!.stage/
+!.stage/*/
+!.stage/*/ezbookkeeping
+!ezbookkeeping.ini
+!.stage/common/**

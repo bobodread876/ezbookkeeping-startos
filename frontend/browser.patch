@@ -1,0 +1,61 @@
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -5,9 +5,7 @@
+ import vue from '@vitejs/plugin-vue';
+ import vuetify from 'vite-plugin-vuetify';
+ import { VitePWA } from 'vite-plugin-pwa';
+-import Checker from 'vite-plugin-checker';
+ import { minify } from 'terser';
+-import git from 'git-rev-sync';
+ 
+ import packageFile from './package.json';
+ import contributorsFile from './contributors.json';
+@@ -114,7 +112,7 @@
+             __EZBOOKKEEPING_IS_PRODUCTION__: process.env['NODE_ENV'] === 'production',
+             __EZBOOKKEEPING_VERSION__: JSON.stringify(packageFile.version),
+             __EZBOOKKEEPING_BUILD_UNIX_TIME__: JSON.stringify(buildUnixTime),
+-            __EZBOOKKEEPING_BUILD_COMMIT_HASH__: JSON.stringify(git.short()),
++            __EZBOOKKEEPING_BUILD_COMMIT_HASH__: JSON.stringify('056a1ea'),
+             __EZBOOKKEEPING_CONTRIBUTORS__: JSON.stringify(contributorsFile),
+             __EZBOOKKEEPING_LICENSE__: JSON.stringify(licenseContent),
+             __EZBOOKKEEPING_THIRD_PARTY_LICENSES__: JSON.stringify(thirdPartyLicenseFile)
+@@ -146,9 +144,6 @@
+                         distFileNamePrefix: 'css/vendor-framework7-rtl'
+                     }
+                 ]
+-            }),
+-            Checker({
+-                vueTsc: true
+             }),
+             VitePWA({
+                 strategies: 'injectManifest',
+@@ -232,7 +227,9 @@
+                 }
+             }
+         },
++        css: { preprocessorMaxWorkers: 0 },
+         build: {
++            terserOptions: { maxWorkers: 2 },
+             target: [
+                 'chrome119',
+                 'edge119',
+@@ -347,6 +344,8 @@
+         },
+         resolve: {
+             alias: {
++                // Monaco 0.57 embeds its own outdated sanitizer. Resolve the pinned release.
++                './dompurify/dompurify.js': resolve(__dirname, 'node_modules/dompurify/dist/purify.es.mjs'),
+                 '@': SRC_DIR,
+             },
+         },
+--- a/third-party-dependencies.json
++++ b/third-party-dependencies.json
+@@ -238,7 +238,7 @@
+         "copyright": "Copyright (c) 2016 kazuya kawaguchi",
+         "url": "https://github.com/intlify/vue-i18n-next",
+         "license": "MIT License",
+-        "licenseUrl": "https://github.com/intlify/vue-i18n-next/blob/v11.4.17/LICENSE"
++        "licenseUrl": "https://github.com/intlify/vue-i18n-next/blob/v11.4.22/LICENSE"
+     },
+     {
+         "name": "vuetify",

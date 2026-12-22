@@ -1,0 +1,53 @@
+{
+  "vue-i18n": {
+    "version": "11.4.22",
+    "license": "MIT",
+    "notices": {
+      "vue-i18n-11.4.22-LICENSE": "403a4d6f9815ae33bd7a613202529f0805045c642f92a169fa673d7fa07dd568"
+    }
+  },
+  "@intlify/core-base": {
+    "version": "11.4.22",
+    "license": "MIT",
+    "notices": {
+      "intlify-core-base-11.4.22-LICENSE": "403a4d6f9815ae33bd7a613202529f0805045c642f92a169fa673d7fa07dd568"
+    }
+  },
+  "@intlify/shared": {
+    "version": "11.4.22",
+    "license": "MIT",
+    "notices": {
+      "intlify-shared-11.4.22-LICENSE": "403a4d6f9815ae33bd7a613202529f0805045c642f92a169fa673d7fa07dd568"
+    }
+  },
+  "@intlify/message-compiler": {
+    "version": "11.4.22",
+    "license": "MIT",
+    "notices": {
+      "intlify-message-compiler-11.4.22-LICENSE": "403a4d6f9815ae33bd7a613202529f0805045c642f92a169fa673d7fa07dd568"
+    }
+  },
+  "@intlify/devtools-types": {
+    "version": "11.4.22",
+    "license": "MIT",
+    "notices": {
+      "intlify-devtools-types-11.4.22-LICENSE": "8f431e584baf8dc943c4188a9e3c27cf4b6a5b540b2d0801468023db86345e7d"
+    }
+  },
+  "dompurify": {
+    "version": "3.5.0",
+    "license": "(MPL-2.0 OR Apache-2.0)",
+    "notices": {
+      "dompurify-3.5.0-LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "dompurify-3.5.0-LICENSE-MPL": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+    }
+  },
+  "monaco-editor": {
+    "version": "0.57.0",
+    "license": "MIT",
+    "notices": {
+      "monaco-editor-0.57.0-LICENSE": "33e4ff1a06ef62ba21788ea162564ee8165269a24a9ce6ef301837447eab0ac6",
+      "monaco-editor-0.57.0-ThirdPartyNotices.txt": "790537262fc78a764e121e6b92b959bcd3f5c310b47d9d9b9e92e17fe0af5336"
+    }
+  }
+}

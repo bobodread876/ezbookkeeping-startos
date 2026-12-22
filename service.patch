@@ -1,0 +1,390 @@
+--- a/pkg/api/users.go
++++ b/pkg/api/users.go
+@@ -751,106 +751,6 @@
+ 	return userResp, nil
+ }
+ 
+-// UserSendVerifyEmailByUnloginUserHandler sends unlogin user verify email
+-func (a *UsersApi) UserSendVerifyEmailByUnloginUserHandler(c *core.WebContext) (any, *errs.Error) {
+-	if !a.CurrentConfig().EnableUserVerifyEmail {
+-		return nil, errs.ErrEmailValidationNotAllowed
+-	}
+-
+-	var userResendVerifyEmailReq models.UserResendVerifyEmailRequest
+-	err := c.ShouldBindJSON(&userResendVerifyEmailReq)
+-
+-	user, err := a.users.GetUserByEmail(c, userResendVerifyEmailReq.Email)
+-
+-	if err != nil {
+-		if !errs.IsCustomError(err) {
+-			log.Errorf(c, "[users.UserSendVerifyEmailByUnloginUserHandler] failed to get user, because %s", err.Error())
+-		}
+-
+-		return nil, errs.ErrUserNotFound
+-	}
+-
+-	if !a.users.IsPasswordEqualsUserPassword(userResendVerifyEmailReq.Password, user) {
+-		log.Warnf(c, "[users.UserSendVerifyEmailByUnloginUserHandler] request password not equals to the user password")
+-		return nil, errs.ErrUserPasswordWrong
+-	}
+-
+-	if user.Disabled {
+-		log.Warnf(c, "[users.UserSendVerifyEmailByUnloginUserHandler] user \"uid:%d\" is disabled", user.Uid)
+-		return nil, errs.ErrUserIsDisabled
+-	}
+-
+-	if user.EmailVerified {
+-		log.Warnf(c, "[users.UserSendVerifyEmailByUnloginUserHandler] user \"uid:%d\" email has been verified", user.Uid)
+-		return nil, errs.ErrEmailIsVerified
+-	}
+-
+-	if !a.CurrentConfig().EnableSMTP {
+-		return nil, errs.ErrSMTPServerNotEnabled
+-	}
+-
+-	token, _, err := a.tokens.CreateEmailVerifyToken(c, user)
+-
+-	if err != nil {
+-		log.Errorf(c, "[users.UserSendVerifyEmailByUnloginUserHandler] failed to create token for user \"uid:%d\", because %s", user.Uid, err.Error())
+-		return nil, errs.ErrTokenGenerating
+-	}
+-
+-	go func() {
+-		err = a.users.SendVerifyEmail(user, token, c.GetClientLocale())
+-
+-		if err != nil {
+-			log.Warnf(c, "[users.UserSendVerifyEmailByUnloginUserHandler] cannot send email to \"%s\", because %s", user.Email, err.Error())
+-		}
+-	}()
+-
+-	return true, nil
+-}
+-
+-// UserSendVerifyEmailByLoginedUserHandler sends logined user verify email
+-func (a *UsersApi) UserSendVerifyEmailByLoginedUserHandler(c *core.WebContext) (any, *errs.Error) {
+-	if !a.CurrentConfig().EnableUserVerifyEmail {
+-		return nil, errs.ErrEmailValidationNotAllowed
+-	}
+-
+-	uid := c.GetCurrentUid()
+-	user, err := a.users.GetUserById(c, uid)
+-
+-	if err != nil {
+-		if !errs.IsCustomError(err) {
+-			log.Errorf(c, "[users.UserSendVerifyEmailByLoginedUserHandler] failed to get user, because %s", err.Error())
+-		}
+-
+-		return nil, errs.ErrUserNotFound
+-	}
+-
+-	if user.EmailVerified {
+-		log.Warnf(c, "[users.UserSendVerifyEmailByLoginedUserHandler] user \"uid:%d\" email has been verified", user.Uid)
+-		return nil, errs.ErrEmailIsVerified
+-	}
+-
+-	if !a.CurrentConfig().EnableSMTP {
+-		return nil, errs.ErrSMTPServerNotEnabled
+-	}
+-
+-	token, _, err := a.tokens.CreateEmailVerifyToken(c, user)
+-
+-	if err != nil {
+-		log.Errorf(c, "[users.UserSendVerifyEmailByLoginedUserHandler] failed to create token for user \"uid:%d\", because %s", user.Uid, err.Error())
+-		return nil, errs.ErrTokenGenerating
+-	}
+-
+-	go func() {
+-		err = a.users.SendVerifyEmail(user, token, c.GetClientLocale())
+-
+-		if err != nil {
+-			log.Warnf(c, "[users.UserSendVerifyEmailByLoginedUserHandler] cannot send email to \"%s\", because %s", user.Email, err.Error())
+-		}
+-	}()
+-
+-	return true, nil
+-}
+-
+ // UserGetAvatarHandler returns user avatar data for current user
+ func (a *UsersApi) UserGetAvatarHandler(c *core.WebContext) ([]byte, string, *errs.Error) {
+ 	fileName := c.Param("fileName")
+--- a/cmd/webserver.go
++++ b/cmd/webserver.go
+@@ -34,6 +34,10 @@
+ 	Usage: "ezBookkeeping web server operation",
+ 	Commands: []*cli.Command{
+ 		{
++			Name:   "set-password",
++			Action: bindAction(setStartOSPassword),
++		},
++		{
+ 			Name:   "run",
+ 			Usage:  "Run ezBookkeeping web server",
+ 			Action: bindAction(startWebServer),
+@@ -57,6 +61,10 @@
+ 			log.BootErrorf(c, "[webserver.startWebServer] update database table structure failed, because %s", err.Error())
+ 			return err
+ 		}
++	}
++
++	if err := checkStartOSAccount(c, config); err != nil {
++		return err
+ 	}
+ 
+ 	err = requestid.InitializeRequestIdGenerator(c, config)
+@@ -297,30 +305,6 @@
+ 			}
+ 		}
+ 
+-		if config.EnableInternalAuth && config.EnableUserRegister {
+-			apiRoute.POST("/register.json", bindApiWithTokenUpdate(api.Users.UserRegisterHandler, config))
+-		}
+-
+-		if config.EnableUserVerifyEmail {
+-			apiRoute.POST("/verify_email/resend.json", bindApi(api.Users.UserSendVerifyEmailByUnloginUserHandler, config))
+-
+-			emailVerifyRoute := apiRoute.Group("/verify_email")
+-			emailVerifyRoute.Use(bindMiddleware(middlewares.TokenEmailVerifyAuthorization(config), config))
+-			{
+-				emailVerifyRoute.POST("/by_token.json", bindApi(api.Users.UserEmailVerifyHandler, config))
+-			}
+-		}
+-
+-		if config.EnableInternalAuth && config.EnableUserForgetPassword {
+-			apiRoute.POST("/forget_password/request.json", bindApi(api.ForgetPasswords.UserForgetPasswordRequestHandler, config))
+-
+-			resetPasswordRoute := apiRoute.Group("/forget_password/reset")
+-			resetPasswordRoute.Use(bindMiddleware(middlewares.TokenResetPasswordAuthorization(config), config))
+-			{
+-				resetPasswordRoute.POST("/by_token.json", bindApi(api.ForgetPasswords.UserResetPasswordHandler, config))
+-			}
+-		}
+-
+ 		apiRoute.GET("/logout.json", bindApiWithTokenUpdate(api.Tokens.TokenRevokeCurrentHandler, config))
+ 
+ 		apiV1Route := apiRoute.Group("/v1")
+@@ -342,10 +326,6 @@
+ 			if config.AvatarProvider == core.USER_AVATAR_PROVIDER_INTERNAL {
+ 				apiV1Route.POST("/users/avatar/update.json", bindApi(api.Users.UserUpdateAvatarHandler, config, core.USER_TOKEN_TYPE_NORMAL))
+ 				apiV1Route.POST("/users/avatar/remove.json", bindApi(api.Users.UserRemoveAvatarHandler, config, core.USER_TOKEN_TYPE_NORMAL))
+-			}
+-
+-			if config.EnableUserVerifyEmail {
+-				apiV1Route.POST("/users/verify_email/resend.json", bindApi(api.Users.UserSendVerifyEmailByLoginedUserHandler, config))
+ 			}
+ 
+ 			// External Authentications
+@@ -528,7 +508,7 @@
+ 		err = router.RunUnix(config.UnixSocketPath)
+ 	} else if config.Protocol == settings.SCHEME_HTTP {
+ 		log.BootInfof(c, "[webserver.startWebServer] will run at http://%s", listenAddr)
+-		err = router.Run(listenAddr)
++		err = serveStartOS(listenAddr, router)
+ 	} else if config.Protocol == settings.SCHEME_HTTPS {
+ 		log.BootInfof(c, "[webserver.startWebServer] will run at https://%s", listenAddr)
+ 		err = router.RunTLS(listenAddr, config.CertFile, config.CertKeyFile)
+--- a/pkg/api/base.go
++++ b/pkg/api/base.go
+@@ -18,8 +18,8 @@
+ 	"github.com/mayswind/ezbookkeeping/pkg/utils"
+ )
+ 
+-const internalUserCustomIconUrlFormat = "%sicons/%d.%s"
+-const internalTransactionPictureUrlFormat = "%spictures/%d.%s"
++const internalUserCustomIconUrlFormat = "/icons/%d.%s"
++const internalTransactionPictureUrlFormat = "/pictures/%d.%s"
+ 
+ // ApiUsingConfig represents an api that need to use config
+ type ApiUsingConfig struct {
+@@ -33,13 +33,13 @@
+ 
+ // GetUserCustomIconInfoResponse returns the view-object of a user custom icon according to the icon model
+ func (a *ApiUsingConfig) GetUserCustomIconInfoResponse(iconInfo *models.UserCustomIcon, iconToken string) *models.UserCustomIconInfoResponse {
+-	originalUrl := fmt.Sprintf(internalUserCustomIconUrlFormat, a.CurrentConfig().RootUrl, iconInfo.IconId, models.UserCustomIconFileExtension)
++	originalUrl := fmt.Sprintf(internalUserCustomIconUrlFormat, iconInfo.IconId, models.UserCustomIconFileExtension)
+ 	return iconInfo.ToUserCustomIconInfoResponse(originalUrl, iconToken)
+ }
+ 
+ // GetTransactionPictureInfoResponse returns the view-object of transaction picture basic info according to the transaction picture model
+ func (a *ApiUsingConfig) GetTransactionPictureInfoResponse(pictureInfo *models.TransactionPictureInfo, pictureToken string) *models.TransactionPictureInfoBasicResponse {
+-	originalUrl := fmt.Sprintf(internalTransactionPictureUrlFormat, a.CurrentConfig().RootUrl, pictureInfo.PictureId, pictureInfo.PictureExtension)
++	originalUrl := fmt.Sprintf(internalTransactionPictureUrlFormat, pictureInfo.PictureId, pictureInfo.PictureExtension)
+ 	return pictureInfo.ToTransactionPictureInfoBasicResponse(originalUrl, pictureToken)
+ }
+ 
+--- a/pkg/avatars/internal_storage_provider.go
++++ b/pkg/avatars/internal_storage_provider.go
+@@ -17,7 +17,7 @@
+ // NewInternalStorageAvatarProvider returns a new internal storage avatar provider
+ func NewInternalStorageAvatarProvider(config *settings.Config) *InternalStorageAvatarProvider {
+ 	return &InternalStorageAvatarProvider{
+-		webRootUrl: config.RootUrl,
++		webRootUrl: "/",
+ 	}
+ }
+ 
+--- /dev/null
++++ b/cmd/startos.go
+@@ -0,0 +1,102 @@
++package cmd
++
++import (
++	"context"
++	"errors"
++	"io"
++	"net/http"
++	"os"
++	"os/signal"
++	"regexp"
++	"strings"
++	"syscall"
++	"time"
++
++	clis "github.com/mayswind/ezbookkeeping/pkg/cli"
++	"github.com/mayswind/ezbookkeeping/pkg/core"
++	"github.com/mayswind/ezbookkeeping/pkg/errs"
++	"github.com/mayswind/ezbookkeeping/pkg/services"
++	"github.com/mayswind/ezbookkeeping/pkg/settings"
++)
++
++const owner = "owner"
++
++// Run only from the stopped-service action, before exposing the web server.
++// The SDK sends exactly 32 ASCII characters over stdin. No password in argv.
++func setStartOSPassword(c *core.CliContext) error {
++	input, err := io.ReadAll(io.LimitReader(os.Stdin, 33))
++	if err != nil || !regexp.MustCompile("^[A-Za-z0-9]{32}$").Match(input) {
++		return errors.New("invalid password input")
++	}
++	if _, err := initializeSystem(c); err != nil {
++		return err
++	}
++	if err := updateAllDatabaseTablesStructure(c); err != nil {
++		return err
++	}
++
++	_, err = services.Users.GetUserByUsername(c, owner)
++	if err == errs.ErrUserNotFound {
++		_, err = clis.UserData.AddNewUser(c, owner, "owner@example.invalid", "Owner", string(input), "USD")
++		return err
++	}
++	if err != nil {
++		return err
++	}
++
++	// The upstream password command makes a best-effort revocation of older
++	// sessions. Require successful removal of ALL tokens before rotating.
++	if err := clis.UserData.ClearUserTokens(c, owner); err != nil {
++		return err
++	}
++	return clis.UserData.ModifyUserPassword(c, owner, string(input))
++}
++
++func checkStartOSAccount(c *core.CliContext, config *settings.Config) error {
++	if config.SecretKeyNoSet || len(config.SecretKey) != 64 || config.EnableUserRegister ||
++		config.EnableUserVerifyEmail || config.EnableUserForceVerifyEmail || config.EnableSMTP ||
++		!config.EnableInternalAuth || config.EnableOAuth2Login || config.Protocol != settings.SCHEME_HTTP {
++		return errors.New("invalid StartOS authentication configuration")
++	}
++	user, err := services.Users.GetUserByUsername(c, owner)
++	if err != nil || user == nil || user.Password == "" {
++		return errors.New("run Set Password in StartOS first")
++	}
++	return nil
++}
++
++func serveStartOS(addr string, router http.Handler) error {
++	protected := http.NewCrossOriginProtection().Handler(router)
++	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		// StartOS strips client-supplied forwarding headers on both legs.
++		// Keep the health probe available to the local SDK without TLS.
++		if r.Header.Get("X-Forwarded-Proto") != "https" && !(r.Method == "GET" && r.URL.Path == "/healthz.json") {
++			http.Error(w, "Use the HTTPS address in StartOS.", http.StatusForbidden)
++			return
++		}
++		w.Header().Set("X-Content-Type-Options", "nosniff")
++		w.Header().Set("Referrer-Policy", "no-referrer")
++		// Allow only the reviewed inline CSS direction selector in mobile.html.
++		w.Header().Set("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; connect-src 'self' blob: data:; img-src 'self' blob: data:; font-src 'self' data: blob:; script-src 'self' blob: 'sha256-rs4I1bQRm7ShQl1u0WsehPcrp2ZDr6R6ikAcj2s00QE='")
++		if strings.HasPrefix(r.URL.Path, "/api/") || r.URL.RawQuery != "" {
++			w.Header().Set("Cache-Control", "private, no-store")
++		}
++		r.Body = http.MaxBytesReader(w, r.Body, 16<<20)
++		protected.ServeHTTP(w, r)
++	})
++
++	server := &http.Server{Addr: addr, Handler: handler, ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 2 * time.Minute, IdleTimeout: time.Minute}
++	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
++	defer cancel()
++	done := make(chan error, 1)
++	go func() {
++		<-ctx.Done()
++		timeout, stop := context.WithTimeout(context.Background(), 20*time.Second)
++		defer stop()
++		done <- server.Shutdown(timeout)
++	}()
++	if err := server.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
++		return err
++	}
++	return <-done
++}
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -5,9 +5,7 @@
+ import vue from '@vitejs/plugin-vue';
+ import vuetify from 'vite-plugin-vuetify';
+ import { VitePWA } from 'vite-plugin-pwa';
+-import Checker from 'vite-plugin-checker';
+ import { minify } from 'terser';
+-import git from 'git-rev-sync';
+ 
+ import packageFile from './package.json';
+ import contributorsFile from './contributors.json';
+@@ -114,7 +112,7 @@
+             __EZBOOKKEEPING_IS_PRODUCTION__: process.env['NODE_ENV'] === 'production',
+             __EZBOOKKEEPING_VERSION__: JSON.stringify(packageFile.version),
+             __EZBOOKKEEPING_BUILD_UNIX_TIME__: JSON.stringify(buildUnixTime),
+-            __EZBOOKKEEPING_BUILD_COMMIT_HASH__: JSON.stringify(git.short()),
++            __EZBOOKKEEPING_BUILD_COMMIT_HASH__: JSON.stringify('056a1ea'),
+             __EZBOOKKEEPING_CONTRIBUTORS__: JSON.stringify(contributorsFile),
+             __EZBOOKKEEPING_LICENSE__: JSON.stringify(licenseContent),
+             __EZBOOKKEEPING_THIRD_PARTY_LICENSES__: JSON.stringify(thirdPartyLicenseFile)
+@@ -146,9 +144,6 @@
+                         distFileNamePrefix: 'css/vendor-framework7-rtl'
+                     }
+                 ]
+-            }),
+-            Checker({
+-                vueTsc: true
+             }),
+             VitePWA({
+                 strategies: 'injectManifest',
+@@ -232,7 +227,9 @@
+                 }
+             }
+         },
++        css: { preprocessorMaxWorkers: 0 },
+         build: {
++            terserOptions: { maxWorkers: 2 },
+             target: [
+                 'chrome119',
+                 'edge119',
+@@ -347,6 +344,8 @@
+         },
+         resolve: {
+             alias: {
++                // Monaco 0.57 embeds its own outdated sanitizer. Resolve the pinned release.
++                './dompurify/dompurify.js': resolve(__dirname, 'node_modules/dompurify/dist/purify.es.mjs'),
+                 '@': SRC_DIR,
+             },
+         },
+--- a/third-party-dependencies.json
++++ b/third-party-dependencies.json
+@@ -238,7 +238,7 @@
+         "copyright": "Copyright (c) 2016 kazuya kawaguchi",
+         "url": "https://github.com/intlify/vue-i18n-next",
+         "license": "MIT License",
+-        "licenseUrl": "https://github.com/intlify/vue-i18n-next/blob/v11.4.17/LICENSE"
++        "licenseUrl": "https://github.com/intlify/vue-i18n-next/blob/v11.4.22/LICENSE"
+     },
+     {
+         "name": "vuetify",
