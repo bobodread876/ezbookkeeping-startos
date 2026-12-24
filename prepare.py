@@ -83,6 +83,14 @@ def build(work):
         (proxy/path).write_bytes(get('https://proxy.golang.org/'+path,digest))
     shutil.copyfile(BASE/'resolved.mod',src/'go.mod')
     (src/'go.sum').write_text('\n'.join(sorted(sums))+'\n')
+    # Apply security backports only to a private vendor tree. The Go cache
+    # and its module sums remain verifiable against the upstream archives.
+    run('mod', 'vendor')
+    binding = src/'vendor/github.com/mattn/go-sqlite3/sqlite3-binding.c'
+    verified(binding.read_bytes(), LOCK['sqlite']['original'])
+    subprocess.run(['/usr/bin/patch', '-p1', '-f', '-F', '0', '-i', str(BASE/'sqlite-fts5.patch')],
+                   cwd=binding.parent, env=env, check=True)
+    verified(binding.read_bytes(), LOCK['sqlite']['patched'])
     tags, target, ldflags = 'timetzdata', '.', '-s -w'
     hostzig = {'darwin-arm64':'aarch64-macos','linux-amd64':'x86_64-linux','linux-arm64':'aarch64-linux'}[key]
     zig = 'zig-'+hostzig+'-0.15.2'
@@ -106,7 +114,7 @@ def build(work):
             env['CC']=str(work/'zig/zig')+' cc -target '+('aarch64' if arch=='arm64' else 'x86_64')+'-linux-musl'
         out = STAGE/arch/ID
         out.parent.mkdir(parents=True,exist_ok=True)
-        run('build','-tags',tags,'-trimpath','-buildvcs=false','-ldflags='+ldflags,'-o',str(work/arch),target)
+        run('build','-mod=vendor','-tags',tags,'-trimpath','-buildvcs=false','-ldflags='+ldflags,'-o',str(work/arch),target)
         binary = (work/arch).read_bytes()
         if b'/Users/' in binary or bytes(str(work),'utf8') in binary:
             raise ValueError('Compiler path retained')
@@ -127,7 +135,9 @@ if __name__=='__main__':
         with tempfile.TemporaryDirectory(dir=STAGE) as tmp:
             build(Path(tmp))
     for arch in ('arm64','amd64'):
-        verified((STAGE/arch/ID).read_bytes(),LOCK['binaries'][arch])
+        binary = verified((STAGE/arch/ID).read_bytes(), LOCK['binaries'][arch])
+        if b'fts5' in binary.lower() or b'OMIT_LOAD_EXTENSION' not in binary:
+            raise ValueError('Unexpected SQLite compile options')
     contents = {str(f.relative_to(STAGE)) for f in (STAGE/'common').rglob('*') if f.is_file()}
     if contents != set(LOCK['staged']):
         raise ValueError('Staged file inventory mismatch')

@@ -19,20 +19,43 @@ otherwise reuse an earlier archive. Check the manifest commit and compare
 every file in each signed image with the reviewed build inputs. Scan both
 architectures, the browser dependencies and the wrapper. Resolve all
 known CVEs and unverified components before release. Re-test the installed
-service, its permissions, restart and clean backup restore on both CPUs.
+service, its permissions, restart, upgrades with existing records and clean
+backup restore on both CPUs.
 
 ## Native and browser inputs
 
 The pinned go-sqlite3 v1.14.55 includes SQLite 3.55.0. Check the actual
-amalgamation version and its advisories on every rebuild. Zig 0.15.2
+amalgamation version and its advisories on every rebuild. The build runs
+`go mod vendor` in a new temporary tree and verifies the SQLite source
+against both `sqlite` digests in `build-inputs.json` before and after
+applying `sqlite-fts5.patch`. The patch carries the C changes from SQLite
+commits [2f98790d](https://github.com/sqlite/sqlite/commit/2f98790dd224128726c92a5771334d50fbab5f3a)
+for CVE-2026-154739 and [2e21a28e](https://github.com/sqlite/sqlite/commit/2e21a28e8d6f579abceae3e995797a866e83356e)
+for CVE-2026-154740. The service does not use FTS5. The patch also
+rejects builds that enable it. Retire each backport once the corresponding
+fix is present in the pinned amalgamation. Retain the FTS5 exclusion and
+`sqlite_omit_load_extension` tag. Check both static executables for the
+expected SQLite source ID, absence of FTS5 and disabled loadable extensions.
+
+Zig 0.15.2
 identifies its bundled musl as 1.2.5. The build checks the original
 iconv.c digest and uses musl 1.2.6's file, also at upstream commit
 c47ad25ea3b484e10326f933e927c0bc8cded3da. Drop that replacement only
 after verifying the compiler ships the corrected implementation.
 Check any extra native libraries independently of the Go scanner.
 
-To reproduce the web assets, apply service.patch once to the pinned
-source, then use frontend/package.json and frontend/package-lock.json.
+The browser lock updates Axios to 1.22.0 for CVE-2026-144616 and the
+build-only postcss-selector-parser to 7.1.8 for CVE-2026-144684. Retain
+these fixes until upstream supplies verified patched versions. Check both
+production and development dependencies on each refresh. Verify the Axios
+version in the served JavaScript and its license link in the About view. Test sign-in and
+receipt display from desktop and mobile after an upgrade. Reload tabs
+to pick up the new content-addressed assets.
+
+To reproduce the web assets, apply `service.patch` once to the pinned
+source, then use `frontend/package.json` and `frontend/package-lock.json`.
+The standalone `frontend/browser.patch` is the browser portion of
+`service.patch` for frontend-only builds. Apply it only to unpatched source.
 Install the locked dependencies offline with lifecycle scripts disabled.
 Use Node 26.12.1 on Darwin ARM64. Set TZ=UTC, NODE_ENV=production, CI=1,
 RAYON_NUM_THREADS=4, UV_THREADPOOL_SIZE=4, buildUnixTime=1797897600

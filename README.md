@@ -28,7 +28,7 @@ Use this reference to trace the package from its runtime through recovery.
 
 ## Image and Container Runtime
 
-The package builds a static Go executable from pinned source with `service.patch` and includes a rebuilt, pinned web bundle with updated dependencies. The Dockerfile assembles a scratch image for x86_64 and aarch64.
+The package builds a static Go executable from pinned source with `service.patch` and `sqlite-fts5.patch`. The build disables SQLite FTS5 and loadable extensions. It includes a rebuilt web bundle with pinned dependencies. The Dockerfile assembles a scratch image for x86_64 and aarch64.
 
 The `ezbookkeeping` subcontainer runs `/app/ezbookkeeping --no-boot-log server run` as UID and GID 1000. The same image runs a temporary `owner-setup` subcontainer for account management. Neither process needs a shell. The web server allows up to 20 seconds for active requests to finish after SIGTERM.
 

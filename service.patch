@@ -388,3 +388,12 @@
      },
      {
          "name": "vuetify",
+@@ -329,7 +329,7 @@
+         "copyright": "Copyright (c) 2014-present Matt Zabriskie & Collaborators",
+         "url": "https://axios-http.com",
+         "license": "MIT License",
+-        "licenseUrl": "https://github.com/axios/axios/blob/v1.21.0/LICENSE"
++        "licenseUrl": "https://github.com/axios/axios/blob/v1.22.0/LICENSE"
+     },
+     {
+         "name": "decimal.js",
