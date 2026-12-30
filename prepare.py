@@ -143,3 +143,26 @@ if __name__=='__main__':
         raise ValueError('Staged file inventory mismatch')
     for name, digest in LOCK['staged'].items():
         verified((STAGE/name).read_bytes(),digest)
+
+    # COPY --chmod on a file may remove search permission on new ancestors.
+    # Set both kinds of mode explicitly in the private build tree instead.
+    root = STAGE / 'resources'
+    if root.is_symlink() or any(p.is_symlink() for p in root.rglob("*")):
+        raise ValueError("Unexpected static link")
+    public = root / 'usr/share/licenses/ezbookkeeping'
+    configs = root / 'app/conf'
+    public.mkdir(parents=True, exist_ok=True)
+    configs.mkdir(parents=True, exist_ok=True)
+    resources = {configs / 'ezbookkeeping.ini': BASE / 'ezbookkeeping.ini'}
+    resources.update({public / p.name: p for p in (BASE/'notices').iterdir()})
+    for dest, src in resources.items():
+        if dest.is_symlink() or not src.is_file():
+            raise ValueError('Unexpected notice or configuration input')
+        if dest.exists():
+            dest.unlink()
+        dest.write_bytes(verified(src.read_bytes(), LOCK['files'][str(src.relative_to(BASE))]))
+        dest.chmod(0o444)
+    if any(p.is_symlink() or (not p.is_dir() and p not in resources) for p in root.rglob('*')):
+        raise ValueError('Unexpected static resource')
+    for directory in [root, *(p for p in root.rglob('*') if p.is_dir())]:
+        directory.chmod(0o755)

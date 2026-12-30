@@ -63,3 +63,11 @@ and SOURCE_DATE_EPOCH=1797897600. From the patched source run
 `node --max-old-space-size=6144 node_modules/vite/bin/vite.js build --config vite.config.ts`.
 Verify the 131 files against the web/public hashes before packing.
 Refresh notices for bundled JavaScript, editor workers and fonts.
+
+Revision 2 updates UAParser.js to 1.0.42. Confirm the exact version in the
+served JavaScript and the license URL in the About dialog. Compare fresh
+builds with the checked-in web assets. The backend hashes are unchanged.
+
+The scratch image explicitly copies the static INI and flat notices as
+read-only files. Check the final image modes under a restrictive host
+umask. Keep secrets in the separate settings volume.

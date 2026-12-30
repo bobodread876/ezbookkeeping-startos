@@ -1,7 +1,7 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '2.2.0:1',
+  version: '2.2.0:2',
   releaseNotes: {
     en_US:
       'Security update for the web app. Reload open tabs after updating. Your ledger and sign-in settings stay the same.',

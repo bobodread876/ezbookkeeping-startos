@@ -6,3 +6,4 @@
 !.stage/*/ezbookkeeping
 !ezbookkeeping.ini
 !.stage/common/**
+!.stage/resources/**
